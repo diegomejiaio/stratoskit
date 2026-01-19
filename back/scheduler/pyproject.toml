@@ -1,0 +1,46 @@
+[project]
+name = "scheduler"
+version = "1.0.0"
+description = "Background job scheduler - Azure Container Apps Job"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.1",
+    "structlog>=24.1",
+    "python-dotenv>=1.0",
+    "project-shared",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+[tool.uv.sources]
+project-shared = { path = "../shared", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Scheduler is a CLI script, not a package - include all .py files
+[tool.hatch.build.targets.wheel]
+packages = ["tasks"]
+include = ["*.py"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "A", "C4", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

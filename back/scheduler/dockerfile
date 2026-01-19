@@ -1,0 +1,22 @@
+# Scheduler - Azure Container Apps Job
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install uv for dependency management
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /bin/uv
+
+# Copy shared library first (for caching)
+COPY back/shared /app/shared
+
+# Copy scheduler code
+COPY back/scheduler/pyproject.toml /app/
+COPY back/scheduler/*.py /app/
+COPY back/scheduler/tasks /app/tasks
+
+# Install dependencies
+RUN uv pip install --system -e /app/shared && \
+    uv pip install --system .
+
+# Default command (override in ACA Job definition)
+CMD ["python", "main.py", "--help"]

@@ -1,0 +1,58 @@
+[project]
+name = "project-bff"
+version = "0.1.0"
+description = "Backend for Frontend Service"
+requires-python = ">=3.12"
+dependencies = [
+    "project-shared",
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic[email]>=2.10.0",
+    "pydantic-settings>=2.6.0",
+    "motor>=3.3.0,<3.6.0",
+    "pymongo>=4.6.0,<4.8.0",
+    "structlog>=24.4.0",
+    "httpx>=0.28.0",
+    "python-multipart>=0.0.17",
+    "python-dotenv>=1.0.0",
+    "azure-storage-blob>=12.19.0",
+    "azure-identity>=1.15.0",
+    "clerk-backend-api>=1.6.0",
+    "PyJWT>=2.10.0",
+]
+
+[tool.uv.sources]
+project-shared = { path = "../shared", editable = true }
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.8.0",
+    "mypy>=1.13.0",
+]
+
+# No build-system - this is an app, not a library
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+    "ruff>=0.14.10",
+]
