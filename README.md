@@ -174,7 +174,7 @@ docker --version    # latest
 
 ```bash
 # Clone the repository
-git clone https://github.com/YOUR_USERNAME/stratoskit.git my-saas
+git clone https://github.com/diegomejiaio/stratoskit.git my-saas
 cd my-saas
 
 # Or use GitHub's template feature (recommended)
@@ -375,8 +375,8 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guid
 
 ## Community
 
-- [GitHub Discussions](https://github.com/YOUR_USERNAME/stratoskit/discussions) - Questions and ideas
-- [GitHub Issues](https://github.com/YOUR_USERNAME/stratoskit/issues) - Bug reports
+- [GitHub Discussions](https://github.com/diegomejiaio/stratoskit/discussions) - Questions and ideas
+- [GitHub Issues](https://github.com/diegomejiaio/stratoskit/issues) - Bug reports
 
 ---
 

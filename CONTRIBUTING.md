@@ -53,7 +53,7 @@ docker --version    # latest
 
 ```bash
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/stratoskit.git
+git clone https://github.com/diegomejiaio/stratoskit.git
 cd stratoskit
 
 # Install frontend dependencies
@@ -189,8 +189,8 @@ For larger changes, please open an issue first to discuss:
 
 ## Questions?
 
-- Open a [GitHub Discussion](https://github.com/YOUR_USERNAME/stratoskit/discussions)
-- Check existing [Issues](https://github.com/YOUR_USERNAME/stratoskit/issues)
+- Open a [GitHub Discussion](https://github.com/diegomejiaio/stratoskit/discussions)
+- Check existing [Issues](https://github.com/diegomejiaio/stratoskit/issues)
 
 ---
 
